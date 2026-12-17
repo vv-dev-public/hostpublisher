@@ -1,0 +1,42 @@
+# Default deny. Only application source, tests and build inputs are eligible.
+*
+!/.gitignore
+!/.dockerignore
+!/build.sh
+!/go.mod
+!/go.sum
+!/client/
+!/server/
+!/internal/
+!/tests/
+!/client/*.go
+!/server/*.go
+!/internal/*.go
+!/client/Dockerfile
+!/server/Dockerfile
+!/server/index.html
+!/server/app.js
+!/server/style.css
+!/tests/audit.py
+!/tests/local.py
+!/tests/browser.mjs
+
+# All documentation, examples and private material stay local.
+/docs/
+/archive/
+*.md
+*.rst
+*.txt
+*.yaml
+*.yml
+*.json
+.env*
+*.key
+*.pem
+*.db*
+*.enc
+/data/
+
+# Keep only the empty public documentation directory.
+!/public-document/
+!/public-document/.gitkeep

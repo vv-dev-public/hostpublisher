@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HostPublisher</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><span>HP</span> HostPublisher</strong>
+      <nav hidden>
+        <button id="records-tab" data-text="records"></button>
+        <button id="groups" data-text="groups"></button>
+        <button id="details" data-text="publishing"></button>
+        <button id="backups" data-text="backups"></button>
+        <button id="security" data-text="security"></button
+        ><button id="refresh" data-text="refresh"></button
+        ><button id="logout" data-text="signOut"></button>
+      </nav>
+    </header>
+    <main>
+      <form id="login" hidden>
+        <h1 id="login-title" data-text="administratorSignIn"></h1>
+        <div id="setup" hidden>
+          <p id="setup-help" data-text="enterTheSetupTokenFromThe"></p>
+          <label
+            >Setup token<input type="password" autocomplete="off" id="token"
+          /></label>
+        </div>
+        <label
+          >Username<input
+            required
+            autocomplete="username"
+            id="username"
+            maxlength="64"
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            required
+            autocomplete="current-password"
+            id="password"
+        /></label>
+        <button
+          type="button"
+          id="upload"
+          hidden
+          data-text="restoreEncryptedBackup"
+        ></button>
+        <div id="confirm-wrap" hidden>
+          <small data-text="chooseAStrongPasswordOfAt"></small>
+          <label
+            >Confirm password<input
+              type="password"
+              autocomplete="new-password"
+              id="confirm-password"
+          /></label>
+        </div>
+        <button class="primary" id="submit-login" data-text="signIn"></button>
+      </form>
+      <div id="workspace" hidden>
+        <section class="title">
+          <div>
+            <h1 data-text="dnsRecords"></h1>
+            <small id="count"></small>
+          </div>
+          <div class="bar">
+            <button id="client" data-text="clientConfig"></button
+            ><button id="transfer" data-text="importHosts"></button
+            ><button
+              class="primary"
+              id="add"
+              data-text="addRecordLabel"
+            ></button>
+          </div>
+        </section>
+        <div id="publication">
+          <strong data-text="publishing"></strong><small id="summary"></small
+          ><button
+            id="confirm-restore"
+            hidden
+            data-text="confirmRestoredDataAndRepublish"
+          ></button>
+        </div>
+        <div class="bar filters">
+          <input
+            id="query"
+            type="search"
+            placeholder="Search records or *.example.test"
+            aria-label="Search records"
+          /><select id="filter" aria-label="Filter groups"></select
+          ><select id="enabled" aria-label="Filter status">
+            <option data-text="allStatuses"></option>
+            <option data-text="enabled"></option>
+            <option data-text="disabled"></option>
+          </select>
+        </div>
+        <div id="bulk" class="bar"></div>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th data-text="selectLabel"></th>
+                <th data-text="type"></th>
+                <th data-text="name"></th>
+                <th data-text="address"></th>
+                <th data-text="groups"></th>
+                <th data-text="comment"></th>
+                <th data-text="status"></th>
+                <th data-text="actions"></th>
+              </tr>
+            </thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+      </div>
+      <dialog id="panel">
+        <div class="title">
+          <h2 id="heading"></h2>
+          <button id="close" data-text="close"></button>
+        </div>
+        <div id="body"></div>
+      </dialog>
+      <div id="notice" role="alert" hidden></div>
+    </main>
+  </body>
+</html>
